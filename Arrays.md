@@ -1,4 +1,18 @@
-## Arrays
+**Available methods**
+
+- count
+- each
+- filter
+- find
+- get
+- invoke
+- map
+- matches
+- matchesAny
+- pluck
+- reject
+
+----------
 
 ### Arrays::get
 
