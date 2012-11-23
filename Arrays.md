@@ -1,25 +1,25 @@
 **Available methods**
 
 - **Informations about an array**
-- average
-- contains
-- matches
-- matchesAny
-- size
-- sum
+  - average
+  - contains
+  - matches
+  - matchesAny
+  - size
+  - sum
 - **Get from an array**
-- find
-- first
-- get
-- last
-- pluck
+  - find
+  - first
+  - get
+  - last
+  - pluck
 - **Act upon an array**
-- at
+  - at
 - **Alter an array**
-- each
-- filter
-- reject
-- invoke
+  - each
+  - filter
+  - reject
+  - invoke
 
 ----------
 
