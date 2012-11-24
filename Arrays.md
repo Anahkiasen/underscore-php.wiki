@@ -20,6 +20,7 @@
   - [get](#get)
   - [pluck](#pluck)
   - [clean](#clean)
+  - [random](#random)
 - **Generate arrays**
   - [range](#range)
   - [repeat](#repeat)
@@ -192,6 +193,13 @@ Pluck a column from an array
 Remove all falsy values from an array
 
     Arrays::clean(array(true, false, 0, 1, 'string', '')) // Returns array(true, 1, 'string')
+
+<a name='random'></a>
+### Arrays::random(array)
+
+Get a random value from an array
+
+    Arrays::random(array(1, 2, 3)) // Returns 1, 2 or 3
 
 -----
 
