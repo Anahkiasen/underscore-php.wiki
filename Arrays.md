@@ -10,12 +10,16 @@
   - [min](#min)
   - [size](#size)
   - [sum](#sum)
+- **Array slicers**
+  - [first](#first)
+  - [initial](#initial)
+  - [last](#last)
+  - [rest](#rest)
 - **Get from an array**
   - [find](#find)
-  - [first](#first)
   - [get](#get)
-  - [last](#last)
   - [pluck](#pluck)
+  - [clean](#clean)
 - **Act upon an array**
   - [at](#at)
 - **Alter an array**
@@ -117,16 +121,7 @@ Computes the sum of an array
 
 -----
 
-## Get from an array
-
-<a name='find'></a>
-### Arrays::find
-
-Find the first value in an array that passes a truth test
-
-    Arrays::find(array(1, 2, 3), function($value) {
-        return $value % 2 == 0; // Returns 2
-    });
+## Array slicers
 
 <a name='first'></a>
 ### Arrays::first
@@ -142,6 +137,33 @@ Get the first value from an array. You can also specify a number of elements to 
 Get the last value from an array
 
     Arrays::last(array(1, 2, 3)) // Returns 3
+
+<a name='initial'></a>
+### Arrays::initial
+
+Exclude the last X elements from an array
+
+    Arrays::initial(array(1, 2, 3), 1) // Returns array(1, 2)
+
+<a name='rest'></a>
+### Arrays::rest
+
+Exclude the first X elements from an array
+
+    Arrays::rest(array(1, 2, 3), 2) // Returns 3
+
+-----
+
+## Get from an array
+
+<a name='find'></a>
+### Arrays::find
+
+Find the first value in an array that passes a truth test
+
+    Arrays::find(array(1, 2, 3), function($value) {
+        return $value % 2 == 0; // Returns 2
+    });
 
 <a name='get'></a>
 ### Arrays::get
@@ -161,6 +183,13 @@ Pluck a column from an array
         array('foo' => 'bar', 'bis' => 'ter'),
     );
     Arrays::pluck($array, 'foo'); // Returns array('bar', 'bar')
+
+<a name='clean'></a>
+### Arrays::clean
+
+Remove all falsy values from an array
+
+    Arrays::clean(array(true, false, 0, 1, 'string', '')) // Returns array(true, 1, 'string')
 
 -----
 
