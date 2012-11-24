@@ -1,6 +1,7 @@
 **Available methods**
 
 - remove
+- repeat
 - toggle
 
 -----
@@ -11,6 +12,12 @@ Remove one or more parts from a string
 
     String::remove('foo', 'oo') // Return 'f'
     String::remove('foo bar bis', array('bar', 'foo')) // Returns 'bis'
+
+## String::repeat
+
+Repeat a string X times
+
+    String::repeat('foo', 2) // Returns 'foofoo'
 
 ## String::toggle
 
