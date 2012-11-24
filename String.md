@@ -10,7 +10,7 @@
 ## Alter a string
 
 <a name='remove'></a>
-### String::remove
+### String::remove(string, remove)
 
 Remove one or more parts from a string
 
@@ -18,14 +18,14 @@ Remove one or more parts from a string
     String::remove('foo bar bis', array('bar', 'foo')) // Returns 'bis'
 
 <a name='repeat'></a>
-### String::repeat
+### String::repeat(string, times)
 
 Repeat a string X times
 
     String::repeat('foo', 2) // Returns 'foofoo'
 
 <a name='toggle'></a>
-### String::toggle
+### String::toggle(string, first, second, [loose])
 
 Toggles a string between two states. Contains a $loose flag on the last argument
 to allow the switching of a string that matches neither states

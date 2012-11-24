@@ -20,6 +20,8 @@
   - [get](#get)
   - [pluck](#pluck)
   - [clean](#clean)
+- **Generate arrays**
+  - [range](#range)
 - **Act upon an array**
   - [at](#at)
 - **Alter an array**
@@ -33,46 +35,45 @@
 
 **Methods yet to implement**
 
-- reduce
-- shuffle
+- diff
 - exclude
 - flatten
-- without
-- unique
-- merge
-- diff
-- intersection
 - indexOf
-- range
+- intersection
+- merge
+- reduce
 - repeat
+- shuffle
+- unique
+- without
 
 ----------
 
 ## Informations about an array
 
 <a name='average'></a>
-### Arrays::average
+### Arrays::average(array)
 
 Computes the average value of an array
 
     Arrays::average(array(1, 2, 3)) // Returns 2
 
 <a name='contains'></a>
-### Arrays::contains
+### Arrays::contains(array, contains)
 
 Check if an item is in an array
 
     Arrays::contains(array(1, 2, 3), 2) // Returns true
 
 <a name='has'></a>
-### Arrays::has
+### Arrays::has(array, key)
 
 Check if a key exists in an array
 
     Arrays::has(array('foo' => 'bar'), 'foo') // Returns true
 
 <a name='matches'></a>
-### Arrays::matches
+### Arrays::matches(array, closure)
 
 Check if all items in an array match a truth test
 
@@ -81,7 +82,7 @@ Check if all items in an array match a truth test
     });
 
 <a name='matchesAny'></a>
-### Arrays::matchesAny
+### Arrays::matchesAny(array, closure)
 
 Same than above but returns true if at least one item matches
 
@@ -90,7 +91,7 @@ Same than above but returns true if at least one item matches
     });
 
 <a name='max'></a>
-### Arrays::max
+### Arrays::max(array, [closure])
 
 Get the maximum value from an array. A closure can be passed to evaluate the values a certain way
 
@@ -100,19 +101,19 @@ Get the maximum value from an array. A closure can be passed to evaluate the val
     });
 
 <a name='min'></a>
-### Arrays::min
+### Arrays::min(array, [closure])
 
 Similar to Arrays::max but for the lowest value
 
 <a name='size'></a>
-### Arrays::size
+### Arrays::size(array)
 
 Get the size of an array
 
     Arrays::size(array(1, 2, 3)) // Returns 3
 
 <a name='sum'></a>
-### Arrays::sum
+### Arrays::sum(array)
 
 Computes the sum of an array
 
@@ -123,7 +124,7 @@ Computes the sum of an array
 ## Array slicers
 
 <a name='first'></a>
-### Arrays::first
+### Arrays::first(array, [take])
 
 Get the first value from an array. You can also specify a number of elements to return
 
@@ -131,21 +132,21 @@ Get the first value from an array. You can also specify a number of elements to 
     Arrays::first(array(1, 2, 3), 2) // Returns array(1, 2)
 
 <a name='last'></a>
-### Arrays::last
+### Arrays::last(array)
 
 Get the last value from an array
 
     Arrays::last(array(1, 2, 3)) // Returns 3
 
 <a name='initial'></a>
-### Arrays::initial
+### Arrays::initial(array, [ignore])
 
 Exclude the last X elements from an array
 
     Arrays::initial(array(1, 2, 3), 1) // Returns array(1, 2)
 
 <a name='rest'></a>
-### Arrays::rest
+### Arrays::rest(array, [from])
 
 Exclude the first X elements from an array
 
@@ -156,7 +157,8 @@ Exclude the first X elements from an array
 ## Get from an array
 
 <a name='find'></a>
-### Arrays::find
+### Arrays::find(array, closure)
+#### alias : select
 
 Find the first value in an array that passes a truth test
 
@@ -165,7 +167,7 @@ Find the first value in an array that passes a truth test
     });
 
 <a name='get'></a>
-### Arrays::get
+### Arrays::get(array, key)
 
 Get a value from an array using dot-notation
 
@@ -173,7 +175,7 @@ Get a value from an array using dot-notation
     $array->get('foo.bar') // Return 'ter'
 
 <a name='pluck'></a>
-### Arrays::pluck
+### Arrays::pluck(array, column)
 
 Pluck a column from an array
 
@@ -184,7 +186,7 @@ Pluck a column from an array
     Arrays::pluck($array, 'foo'); // Returns array('bar', 'bar')
 
 <a name='clean'></a>
-### Arrays::clean
+### Arrays::clean(array)
 
 Remove all falsy values from an array
 
@@ -192,10 +194,23 @@ Remove all falsy values from an array
 
 -----
 
+## Generate arrays
+
+<a name='range'></a>
+### Arrays::range([start], stop, [step])
+
+Generate an array from a range
+
+    Arrays::range(5) // Returns array(1, 2, 3, 4, 5)
+    Arrays::range(-2, 2) // Returns array(-2, -1, 0, 1, 2)
+    Arrays::range(1, 10, 2) // Returns array(1, 3, 5, 7, 9)
+
+-----
+
 ## Act upon an array
 
 <a name='at'></a>
-### Arrays::at
+### Arrays::at(array, closure)
 
 Iterate over an array to execute a callback at each loop
 
@@ -209,7 +224,7 @@ Iterate over an array to execute a callback at each loop
 ## Alter an array
 
 <a name='each'></a>
-### Arrays::each
+### Arrays::each(array, closure)
 
 Iterate over an array and apply a callback to each value
 
@@ -218,16 +233,17 @@ Iterate over an array and apply a callback to each value
     });
 
 <a name='filter'></a>
-### Arrays::filter
+### Arrays::filter(array, [closure])
 
 Find all values in an array that passes a truth test
+If no closure specified, simply cleans the array (see: Arrays::[clean](#clean))
 
     Arrays::filter(array(1, 2, 3), function($value) {
         return $value % 2 != 0; // Returns array(1, 3)
     });
 
 <a name='reject'></a>
-### Arrays::reject
+### Arrays::reject(array, closure)
 
 Find all values in an array that are rejected by a truth test
 
@@ -236,21 +252,21 @@ Find all values in an array that are rejected by a truth test
     });
 
 <a name='invoke'></a>
-### Arrays::invoke
+### Arrays::invoke(array, function)
 
 Invoke a function on all of an array's values
 
     Arrays::invoke(array('   foo'), 'trim'); // Returns array('foo')
 
 <a name='toJSON'></a>
-### Arrays::toJSON
+### Arrays::toJSON(array)
 
 Converts an array to JSON
 
     Arrays::toJSON(array(1, 2, 3)) // Returns [1, 2, 3]
 
 <a name='group'></a>
-### Arrays::group
+### Arrays::group(array, grouper)
 
 Group an array by the results of a closure
 Instead of a closure a property name can be passed to group by it
@@ -260,7 +276,7 @@ Instead of a closure a property name can be passed to group by it
     })
 
 <a name='sort'></a>
-### Arrays::sort
+### Arrays::sort(array, [sorter], [direction])
 
 Sort an array
 The second argument can be a closure returning what to sort by, or a property name

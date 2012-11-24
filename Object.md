@@ -12,29 +12,29 @@
 ## Informations about an object
 
 <a name='keys'></a>
-### Object::keys
+### Object::keys(object)
 
 Get the keys from an object
 
 <a name='values'></a>
-### Object::values
+### Object::values(object)
 
 Get the values from an object
 
 <a name='methods'></a>
-### Object::methods
+### Object::methods(object)
 
 List all methods of an object
 
 <a name='toJSON'></a>
-### Object::toJSON
+### Object::toJSON(object)
 
 Converts an object to JSON
 
     Object::toJSON($article) // Returns {"name":"Article","author":"Maxime",...}
 
 <a name='group'></a>
-### Object::group
+### Object::group(object, grouper)
 
 Group an array by the results of a closure
 Instead of a closure a property name can be passed to group by it
@@ -44,7 +44,7 @@ Instead of a closure a property name can be passed to group by it
     })
 
 <a name='sort'></a>
-### Object::sort
+### Object::sort(object, [sorter], [direction])
 
 Sort an array
 The second argument can be a closure returning what to sort by, or a property name
