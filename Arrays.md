@@ -21,6 +21,26 @@
   - reject
   - invoke
 
+**Methods yet to implement**
+
+- reduce
+- max
+- min
+- group
+- sort
+- shuffle
+- exclude
+- clean
+- flatten
+- without
+- unique
+- merge
+- diff
+- intersection
+- indexOf
+- range
+- repeat
+
 ----------
 
 ## Informations about an array
@@ -79,9 +99,10 @@ Find the first value in an array that passes a truth test
 
 ### Arrays::first
 
-Get the first value from an array
+Get the first value from an array. You can also specify a number of elements to return
 
     Arrays::first(array(1, 2, 3)) // Returns 1
+    Arrays::first(array(1, 2, 3), 2) // Returns array(1, 2)
 
 ### Arrays::last
 
