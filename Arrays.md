@@ -15,6 +15,7 @@
   - [initial](#initial)
   - [last](#last)
   - [rest](#rest)
+  - [diff](#diff)
 - **Get from an array**
   - [find](#find)
   - [get](#get)
@@ -39,13 +40,11 @@
 
 **Methods yet to implement**
 
-- diff
 - exclude
 - flatten
 - indexOf
 - intersection
 - reduce
-- shuffle
 - unique
 - without
 
@@ -153,6 +152,13 @@ Exclude the last X elements from an array
 Exclude the first X elements from an array
 
     Arrays::rest(array(1, 2, 3), 2) // Returns 3
+
+<a name='diff'></a>
+### Arrays::diff(array*)
+
+Computes the difference between multiple arrays
+
+    Arrays::diff(array(1, 2, 3), array(1, 5)) // Returns array(2, 3)
 
 -----
 
