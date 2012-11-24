@@ -6,6 +6,7 @@
   - [values](#values)
 - **Alter an object**
   - [group](#group)
+  - [pluck](#pluck)
   - [set](#set)
   - [sort](#sort)
   - [toArray](#toArray)
@@ -39,6 +40,13 @@ Set an value in an array using dot notation
 
     $object = new stdClass;
     Object::set($object, 'foo.bar', 'bis') // $object->foo['bar'] = 'bis'
+
+<a name='pluck'></a>
+### Object::pluck(object, column)
+
+Pluck a column from an array of objects
+
+    Object::pluck($articles, 'title'); // Returns array('title1', 'title2', ...)
 
 <a name='group'></a>
 ### Object::group(object, grouper)
