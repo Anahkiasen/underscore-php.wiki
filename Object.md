@@ -7,6 +7,7 @@
 - **Alter an object**
   - [group](#group)
   - [pluck](#pluck)
+  - [remove](#remove)
   - [set](#set)
   - [sort](#sort)
   - [toArray](#toArray)
@@ -47,6 +48,13 @@ Set an value in an array using dot notation
 Pluck a column from an array of objects
 
     Object::pluck($articles, 'title'); // Returns array('title1', 'title2', ...)
+
+<a name='remove'></a>
+### Object::remove(array, key)
+
+Remove attributes from objects using dot notation
+
+    Object::remove($articles, '1.author.name') // Will unset $articles[1]->author->name
 
 <a name='group'></a>
 ### Object::group(object, grouper)

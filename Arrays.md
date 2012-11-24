@@ -34,6 +34,7 @@
   - [invoke](#invoke)
   - [merge](#merge)
   - [reject](#reject)
+  - [remove](#remove)
   - [set](#set)
   - [sort](#sort)
   - [toJSON](#toJSON)
@@ -279,6 +280,13 @@ Find all values in an array that are rejected by a truth test
     Arrays::filter(array(1, 2, 3), function($value) {
         return $value % 2 != 0; // Returns array(2)
     });
+
+<a name='remove'></a>
+### Arrays::remove(array, key)
+
+Remove values from arrays using dot notation
+
+    Arrays::remove($articles, '1.author.name') // Will unset $articles[1]['author']['name']
 
 <a name='invoke'></a>
 ### Arrays::invoke(array, function)
