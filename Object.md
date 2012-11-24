@@ -1,9 +1,9 @@
 **Available methods**
 
 - **Informations about an object**
-  - [keys][#keys]
-  - [methods][#methods]
-  - [values][#values]
+  - [keys](#keys)
+  - [methods](#methods)
+  - [values](#values)
 
 ## Informations about an object
 

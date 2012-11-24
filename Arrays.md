@@ -1,29 +1,29 @@
 **Available methods**
 
 - **Informations about an array**
-  - [average][#average]
-  - [contains][#contains]
-  - [has][#has]
-  - [matches][#matches]
-  - [matchesAny][#matchesAny]
-  - [max][#max]
-  - [min][#min]
-  - [size][#size]
-  - [sum][#sum]
+  - [average](#average)
+  - [contains](#contains)
+  - [has](#has)
+  - [matches](#matches)
+  - [matchesAny](#matchesAny)
+  - [max](#max)
+  - [min](#min)
+  - [size](#size)
+  - [sum](#sum)
 - **Get from an array**
-  - [find][#find]
-  - [first][#first]
-  - [get][#get]
-  - [last][#last]
-  - [pluck][#pluck]
+  - [find](#find)
+  - [first](#first)
+  - [get](#get)
+  - [last](#last)
+  - [pluck](#pluck)
 - **Act upon an array**
-  - [at][#at]
+  - [at](#at)
 - **Alter an array**
-  - [each][#each]
-  - [filter][#filter]
-  - [invoke][#invoke]
-  - [reject][#reject]
-  - [toJSON][#toJSON]
+  - [each](#each)
+  - [filter](#filter)
+  - [invoke](#invoke)
+  - [reject](#reject)
+  - [toJSON](#toJSON)
 
 **Methods yet to implement**
 

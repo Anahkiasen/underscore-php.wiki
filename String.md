@@ -1,9 +1,9 @@
 **Available methods**
 
 - **Alter a string**
-  - [remove][#remove]
-  - [repeat][#repeat]
-  - [toggle][#toggle]
+  - [remove](#remove)
+  - [repeat](#repeat)
+  - [toggle](#toggle)
 
 -----
 
