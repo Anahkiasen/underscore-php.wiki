@@ -5,20 +5,13 @@
   - [methods](#methods)
   - [values](#values)
 - **Alter an object**
-  - [set](#set)
-  - [toJSON](#toJSON)
-  - [sort](#sort)
   - [group](#group)
+  - [set](#set)
+  - [sort](#sort)
+  - [toArray](#toArray)
+  - [toJSON](#toJSON)
 
 ## Informations about an object
-
-<a name='set'></a>
-### Object::set(array, key, value)
-
-Set an value in an array using dot notation
-
-    $object = new stdClass;
-    Object::set($object, 'foo.bar', 'bis') // $object->foo['bar'] = 'bis'
 
 <a name='keys'></a>
 ### Object::keys(object)
@@ -35,12 +28,17 @@ Get the values from an object
 
 List all methods of an object
 
-<a name='toJSON'></a>
-### Object::toJSON(object)
+-----
 
-Converts an object to JSON
+## Alter an object
 
-    Object::toJSON($article) // Returns {"name":"Article","author":"Maxime",...}
+<a name='set'></a>
+### Object::set(array, key, value)
+
+Set an value in an array using dot notation
+
+    $object = new stdClass;
+    Object::set($object, 'foo.bar', 'bis') // $object->foo['bar'] = 'bis'
 
 <a name='group'></a>
 ### Object::group(object, grouper)
@@ -63,3 +61,17 @@ The third argument is the direction (asc or desc)
       return $article->name; // Returns article sorted by name
     });
     Object::sort($articles, 'author.name', 'desc') // Returns articles sorted by author name, DESC
+
+<a name='toJSON'></a>
+### Object::toJSON(object)
+
+Converts an object to JSON
+
+    Object::toJSON($article) // Returns {"name":"Article","author":"Maxime",...}
+
+<a name='toArray'></a>
+### Object::toArray(object)
+
+Converts an object to an array
+
+    Object::toArray($article) // Returns array('title' => 'My article', 'content' => ...)

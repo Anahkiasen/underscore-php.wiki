@@ -26,12 +26,13 @@
 - **Act upon an array**
   - [at](#at)
 - **Alter an array**
-  - [set](#set)
   - [each](#each)
   - [filter](#filter)
   - [group](#group)
   - [invoke](#invoke)
+  - [merge](#merge)
   - [reject](#reject)
+  - [set](#set)
   - [sort](#sort)
   - [toJSON](#toJSON)
 
@@ -42,9 +43,7 @@
 - flatten
 - indexOf
 - intersection
-- merge
 - reduce
-- repeat
 - shuffle
 - unique
 - without
@@ -273,6 +272,14 @@ Find all values in an array that are rejected by a truth test
 Invoke a function on all of an array's values
 
     Arrays::invoke(array('   foo'), 'trim'); // Returns array('foo')
+
+<a name='merge'></a>
+### Arrays::merge(array*)
+
+Merge on or more arrays together
+
+    Arrays::merge(array(1, 2), array('foo' => 'bar')) // Returns array(1, 2, 'foo' => 'bar')
+    Arrays::from(array(1, 2))->merge(array('foo' => 'bar')) // Same thing
 
 <a name='toJSON'></a>
 ### Arrays::toJSON(array)
