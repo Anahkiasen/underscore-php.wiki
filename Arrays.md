@@ -115,7 +115,7 @@ Pluck a column from an array
 Iterate over an array to execute a callback at each loop
 
     $multiplier = 3;
-    Arrays::each(array(1, 2, 3), function($value) use ($multiplier) {
+    Arrays::at(array(1, 2, 3), function($value) use ($multiplier) {
         echo $value * $multiplier; // Prints out 3, 6, 9
     });
 
@@ -127,7 +127,7 @@ Iterate over an array to execute a callback at each loop
 
 Iterate over an array and apply a callback to each value
 
-    Arrays::map(array(1, 2, 3), function($value) {
+    Arrays::each(array(1, 2, 3), function($value) {
         return $value * 3; // Return array(3, 6, 9)
     });
 
