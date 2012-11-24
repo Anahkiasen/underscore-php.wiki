@@ -3,6 +3,7 @@
 - **Informations about an array**
   - average
   - contains
+  - has
   - matches
   - matchesAny
   - max
@@ -57,6 +58,12 @@ Computes the average value of an array
 Check if an item is in an array
 
     Arrays::contains(array(1, 2, 3), 2) // Returns true
+
+### Arrays::has
+
+Check if a key exists in an array
+
+    Arrays::has(array('foo' => 'bar'), 'foo') // Returns true
 
 ### Arrays::matches
 
