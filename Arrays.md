@@ -22,9 +22,11 @@
   - [clean](#clean)
 - **Generate arrays**
   - [range](#range)
+  - [repeat](#repeat)
 - **Act upon an array**
   - [at](#at)
 - **Alter an array**
+  - [set](#set)
   - [each](#each)
   - [filter](#filter)
   - [group](#group)
@@ -205,6 +207,13 @@ Generate an array from a range
     Arrays::range(-2, 2) // Returns array(-2, -1, 0, 1, 2)
     Arrays::range(1, 10, 2) // Returns array(1, 3, 5, 7, 9)
 
+<a name='repeat'></a>
+### Arrays::repeat(data, times)
+
+Fill an array with $times times the $data
+
+    Arrays::repeat('foo', 3) // Returns array('foo', 'foo', 'foo')
+
 -----
 
 ## Act upon an array
@@ -222,6 +231,13 @@ Iterate over an array to execute a callback at each loop
 -----
 
 ## Alter an array
+
+<a name='set'></a>
+### Arrays::set(array, key, value)
+
+Set an value in an array using dot notation
+
+    Arrays::set(array(), 'foo.bar', 'bis') // Returns array('foo' => array('bar' => 'bis'))
 
 <a name='each'></a>
 ### Arrays::each(array, closure)

@@ -5,11 +5,20 @@
   - [methods](#methods)
   - [values](#values)
 - **Alter an object**
+  - [set](#set)
   - [toJSON](#toJSON)
   - [sort](#sort)
   - [group](#group)
 
 ## Informations about an object
+
+<a name='set'></a>
+### Object::set(array, key, value)
+
+Set an value in an array using dot notation
+
+    $object = new stdClass;
+    Object::set($object, 'foo.bar', 'bis') // $object->foo['bar'] = 'bis'
 
 <a name='keys'></a>
 ### Object::keys(object)
