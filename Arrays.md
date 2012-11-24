@@ -25,18 +25,17 @@
 - **Alter an array**
   - [each](#each)
   - [filter](#filter)
+  - [group](#group)
   - [invoke](#invoke)
   - [reject](#reject)
+  - [sort](#sort)
   - [toJSON](#toJSON)
 
 **Methods yet to implement**
 
 - reduce
-- group
-- sort
 - shuffle
 - exclude
-- clean
 - flatten
 - without
 - unique
@@ -249,3 +248,26 @@ Invoke a function on all of an array's values
 Converts an array to JSON
 
     Arrays::toJSON(array(1, 2, 3)) // Returns [1, 2, 3]
+
+<a name='group'></a>
+### Arrays::group
+
+Group an array by the results of a closure
+Instead of a closure a property name can be passed to group by it
+
+    Arrays::group(array(1, 2, 3, 4, 5), function($value) {
+      return $value % 2 == 0; // Returns array(array(1, 3, 5), array(2, 4))
+    })
+
+<a name='sort'></a>
+### Arrays::sort
+
+Sort an array
+The second argument can be a closure returning what to sort by, or a property name
+The third argument is the direction (asc or desc)
+
+    Arrays::sort(array(5, 3, 1, 2 ,4), null, 'desc') // Returns array(5, 4, 3, 2, 1)
+    Arrays::sort($articles, function($article) {
+      return $article->name; // Returns article sorted by name
+    });
+    Arrays::sort($articles, 'author.name', 'desc') // Returns articles sorted by author name, DESC
