@@ -5,6 +5,8 @@
   - contains
   - matches
   - matchesAny
+  - max
+  - min
   - size
   - sum
 - **Get from an array**
@@ -24,8 +26,6 @@
 **Methods yet to implement**
 
 - reduce
-- max
-- min
 - group
 - sort
 - shuffle
@@ -72,6 +72,19 @@ Same than above but returns true if at least one item matches
     Arrays::matchesAny(array(1, 2, 3), function($value) {
         return $value % 2 == 0; // Returns true
     });
+
+### Arrays::max
+
+Get the maximum value from an array. A closure can be passed to evaluate the values a certain way
+
+    Arrays::max(array(1, 2, 3)) // Returns 3
+    Arrays::max(array(1, 2, 3), function($value) {
+      return $value * -1;
+    });
+
+### Arrays::min
+
+Similar to Arrays::max but for the lowest value
 
 ### Arrays::size
 
