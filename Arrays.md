@@ -22,6 +22,7 @@
   - filter
   - reject
   - invoke
+  - toJSON
 
 **Methods yet to implement**
 
@@ -186,3 +187,9 @@ Find all values in an array that are rejected by a truth test
 Invoke a function on all of an array's values
 
     Arrays::invoke(array('   foo'), 'trim'); // Returns array('foo')
+
+### Arrays::toJSON
+
+Converts an array to JSON
+
+    Arrays::toJSON(array(1, 2, 3)) // Returns [1, 2, 3]
