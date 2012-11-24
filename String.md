@@ -1,25 +1,31 @@
 **Available methods**
 
-- remove
-- repeat
-- toggle
+- **Alter a string**
+  - [remove][#remove]
+  - [repeat][#repeat]
+  - [toggle][#toggle]
 
 -----
 
-## String::remove
+## Alter a string
+
+<a name='remove'></a>
+### String::remove
 
 Remove one or more parts from a string
 
     String::remove('foo', 'oo') // Return 'f'
     String::remove('foo bar bis', array('bar', 'foo')) // Returns 'bis'
 
-## String::repeat
+<a name='repeat'></a>
+### String::repeat
 
 Repeat a string X times
 
     String::repeat('foo', 2) // Returns 'foofoo'
 
-## String::toggle
+<a name='toggle'></a>
+### String::toggle
 
 Toggles a string between two states. Contains a $loose flag on the last argument
 to allow the switching of a string that matches neither states

@@ -1,5 +1,7 @@
 Underscore.php gives you access to the following classes :
 
 - [Arrays][]
+- [String][]
 
-[Arrays]: https://github.com/Anahkiasen/underscore-php/wiki/Arrays
+[Arrays]: Arrays
+[String]: String
