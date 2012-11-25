@@ -22,6 +22,7 @@
   - [pluck](#pluck)
   - [clean](#clean)
   - [random](#random)
+  - [without](#without)
 - **Generate arrays**
   - [range](#range)
   - [repeat](#repeat)
@@ -47,7 +48,6 @@
 - intersection
 - reduce
 - unique
-- without
 
 ----------
 
@@ -207,6 +207,14 @@ Remove all falsy values from an array
 Get a random value from an array
 
     Arrays::random(array(1, 2, 3)) // Returns 1, 2 or 3
+
+<a name='without'></a>
+### Arrays::without(array, values*)
+
+Returns the array without all instances of the given values
+
+    $array = array('foo', 'foo', 'bar', 'bis', 'ter')
+    Arrays::without($array, 'foo', 'bis') // Returns array('bar', 'ter')
 
 -----
 
