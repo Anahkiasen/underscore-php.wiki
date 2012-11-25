@@ -1,14 +1,37 @@
 **Available methods**
 
+> Note : A lot of those methods are directly taken from Laravel 3's String class (including the incredible mechanics behind the singular/plural methods). Credit goes to [Taylor Otwell](https://github.com/taylorotwell) for them
+
+- **Generate a string**
+  - [random](#random)
 - **Informations about a string**
   - [startsWith](#startsWith)
   - [endsWith](#endsWith)
+  - [length](#length)
 - **Fetch from a string**
   - [find](#find)
 - **Alter a string**
+  - [limit](#limit)
+  - [lower](#lower)
+  - [plural](#plural)
   - [remove](#remove)
   - [repeat](#repeat)
+  - [singular](#singular)
+  - [title](#title)
   - [toggle](#toggle)
+  - [upper](#upper)
+  - [words](#words)
+
+-----
+
+## Generate a string
+
+<a name='random'></a>
+### String::random(length)
+
+Generates a random string
+
+    String::random(10) // Returns 'anFe48cfRc'
 
 -----
 
@@ -27,6 +50,13 @@ Check if a string starts with another string
 Check if a string ends with another string
 
     String::endsWith('foobar', 'bar') // Returns true
+
+<a name='length'></a>
+### String::length(string)
+
+Returns the length of a string
+
+    String::length('foobar') // Returns 6
 
 -----
 
@@ -65,6 +95,34 @@ Repeat a string X times
 
     String::repeat('foo', 2) // Returns 'foofoo'
 
+<a name='plural'></a>
+### String::plural(string)
+
+Converts a string to plural
+
+    String::plural('child') // Returns 'children'
+
+<a name='singular'></a>
+### String::singular(string)
+
+Converts a string to singular
+
+    String::singular('dogs') // Returns 'dog'
+
+<a name='limit'></a>
+### String::limit(string, limit, [end])
+
+Limits a string to X characters and append something
+
+    String::limit('This is somehow long', 10, '...') // Returns 'This is so...'
+
+<a name='words'></a>
+### String::words(string, limit, [end])
+
+Limits a string to X words and append something
+
+    String::words('This is somehow long', 3, '...') // Returns 'This is somehow...'
+
 <a name='toggle'></a>
 ### String::toggle(string, first, second, [loose])
 
@@ -73,3 +131,27 @@ to allow the switching of a string that matches neither states
 
     String::toggle('foo', 'foo', 'bar') // Returns 'bar'
     String::toggle('bis', 'foo', 'bar') // Returns 'foo'
+
+<a name='lower'></a>
+### String::lower(string)
+
+Converts a string to lowercase
+
+    String::lower('UNDerScoRe') // Returns 'underscore'
+    String::lower('ΆΧΙΣΤΗ') // Returns 'άχιστη'
+
+<a name='upper'></a>
+### String::upper(string)
+
+Converts a string to uppercase
+
+    String::upper('underscore') // Returns 'UNDERSCORE'
+    String::upper('άχιστη') // Returns 'ΆΧΙΣΤΗ'
+
+<a name='title'></a>
+### String::title(string)
+
+Converts a string to title case
+
+    String::upper('my little boat') // Returns 'My Little Boat'
+
