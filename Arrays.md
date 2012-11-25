@@ -11,16 +11,16 @@
   - [size](#size)
   - [sum](#sum)
 - **Array slicers**
+  - [diff](#diff)
   - [first](#first)
   - [initial](#initial)
   - [last](#last)
   - [rest](#rest)
-  - [diff](#diff)
 - **Get from an array**
+  - [clean](#clean)
   - [find](#find)
   - [get](#get)
   - [pluck](#pluck)
-  - [clean](#clean)
   - [random](#random)
   - [without](#without)
 - **Generate arrays**
@@ -31,6 +31,7 @@
 - **Alter an array**
   - [each](#each)
   - [filter](#filter)
+  - [flatten](#flatten)
   - [group](#group)
   - [invoke](#invoke)
   - [merge](#merge)
@@ -43,7 +44,6 @@
 **Methods yet to implement**
 
 - exclude
-- flatten
 - indexOf
 - intersection
 - reduce
@@ -279,6 +279,14 @@ If no closure specified, simply cleans the array (see: Arrays::[clean](#clean))
     Arrays::filter(array(1, 2, 3), function($value) {
         return $value % 2 != 0; // Returns array(1, 3)
     });
+
+<a name='flatten'></a>
+### Arrays::flatten(array)
+
+Flattens an array to dot notation
+
+    $array = array('foo' => array('bar' => array('bis' => 'ter')))
+    Arrays::flatten($array) // Returns array('foo.bar.bis' => 'ter')
 
 <a name='reject'></a>
 ### Arrays::reject(array, closure)
