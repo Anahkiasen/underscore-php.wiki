@@ -3,6 +3,7 @@
 > Note : A lot of those methods are directly taken from Laravel 3's String class (including the incredible mechanics behind the singular/plural methods). Credit goes to [Taylor Otwell](https://github.com/taylorotwell) for them
 
 - **Generate a string**
+  - [accord](#accord)
   - [random](#random)
 - **Informations about a string**
   - [startsWith](#startsWith)
@@ -25,6 +26,15 @@
 -----
 
 ## Generate a string
+
+<a name='accord'></a>
+### String::accord(integer, many, one, [zero])
+
+Creates a string from a number
+
+    String(15, 'articles', 'article', 'no articles') // Returns '15 articles'
+    String(1, 'articles', 'article', 'no articles') // Returns '1 article'
+    String(0, 'articles', 'article', 'no articles') // Returns 'no articles'
 
 <a name='random'></a>
 ### String::random(length)
