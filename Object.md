@@ -12,6 +12,7 @@
   - [sort](#sort)
   - [toArray](#toArray)
   - [toJSON](#toJSON)
+  - [unpack](#unpack)
 
 ## Informations about an object
 
@@ -91,3 +92,12 @@ Converts an object to JSON
 Converts an object to an array
 
     Object::toArray($article) // Returns array('title' => 'My article', 'content' => ...)
+
+<a name='unpack'></a>
+### Object::unpack(object)
+
+Unpack an object's attribute (similar to doing object = object->something) but without
+having to know which key to fetch
+
+    $object = (object) array('attributes' => array('name' => 'foo', 'age' => 18))
+    $attributes = Object::unpack($object)
