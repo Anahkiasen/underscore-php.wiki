@@ -11,6 +11,9 @@
   - [length](#length)
 - **Fetch from a string**
   - [find](#find)
+  - [slice](#slice)
+  - [sliceFrom](#sliceFrom)
+  - [sliceTo](#sliceTo)
 - **Alter a string**
   - [limit](#limit)
   - [lower](#lower)
@@ -85,6 +88,27 @@ if true ensures that all searchs need to match to return a true result
     String::find('FOOBAR', 'foobar', false) // Returns false
 
     String::find('foofoo', array('foo', 'bar'), false, true) // Returns false
+
+<a name='slice'></a>
+### String::slice(string, slice)
+
+Slice a string with another string
+
+    String::slice('foobar', 'ba') // Returns array('foo', 'bar')
+
+<a name='sliceFrom'></a>
+### String::sliceFrom(string, slice)
+
+Slice a string from a particular point
+
+    String::sliceFrom('foobar', 'ob') // Returns 'obar'
+
+<a name='sliceTo'></a>
+### String::sliceTo(string, slice)
+
+Slice a string up to a particular point
+
+    String::sliceTo('foobar', 'ob') // Returns 'fo'
 
 -----
 
