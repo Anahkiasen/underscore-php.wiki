@@ -327,14 +327,14 @@ Remove values from arrays using dot notation
 
 Remove the first value from an array
 
-    Arrays::removeFirst(array(1, 2, 3)) // Will unset [2, 3]});
+    Arrays::removeFirst(array(1, 2, 3)) // Will return [2, 3]
 
 <a name='removeLast'></a>
 ### Arrays::removeLast(array)
 
 Remove the last value from an array
 
-    Arrays::removeLast(array(1, 2, 3)) // Will unset [1, 2]
+    Arrays::removeLast(array(1, 2, 3)) // Will return [1, 2]
 
 <a name='merge'></a>
 ### Arrays::merge(array*)
