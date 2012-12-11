@@ -33,10 +33,13 @@
   - [filter](#filter)
   - [flatten](#flatten)
   - [group](#group)
+  - [implode](#implode)
   - [invoke](#invoke)
   - [merge](#merge)
   - [reject](#reject)
   - [remove](#remove)
+  - [removeFirst](#removeFirst)
+  - [removeLast](#removeLast)
   - [set](#set)
   - [sort](#sort)
   - [toJSON](#toJSON)
@@ -288,6 +291,20 @@ Flattens an array to dot notation
     $array = array('foo' => array('bar' => array('bis' => 'ter')))
     Arrays::flatten($array) // Returns array('foo.bar.bis' => 'ter')
 
+<a name='invoke'></a>
+### Arrays::invoke(array, function)
+
+Invoke a function on all of an array's values
+
+    Arrays::invoke(array('   foo'), 'trim'); // Returns array('foo')
+
+<a name='implode'></a>
+### Arrays::implode(array, with)
+
+Implodes an array into a string
+
+    Arrays::implode(array('foo', 'bar'), ', '); // Returns "foo, bar"
+
 <a name='reject'></a>
 ### Arrays::reject(array, closure)
 
@@ -303,13 +320,21 @@ Find all values in an array that are rejected by a truth test
 Remove values from arrays using dot notation
 
     Arrays::remove($articles, '1.author.name') // Will unset $articles[1]['author']['name']
+    });
 
-<a name='invoke'></a>
-### Arrays::invoke(array, function)
+<a name='removeFirst'></a>
+### Arrays::removeFirst(array)
 
-Invoke a function on all of an array's values
+Remove the first value from an array
 
-    Arrays::invoke(array('   foo'), 'trim'); // Returns array('foo')
+    Arrays::removeFirst(array(1, 2, 3)) // Will unset [2, 3]});
+
+<a name='removeLast'></a>
+### Arrays::removeLast(array)
+
+Remove the last value from an array
+
+    Arrays::removeLast(array(1, 2, 3)) // Will unset [1, 2]
 
 <a name='merge'></a>
 ### Arrays::merge(array*)
