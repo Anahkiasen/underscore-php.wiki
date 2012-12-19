@@ -48,7 +48,6 @@
 **Methods yet to implement**
 
 - exclude
-- indexOf
 - intersection
 - reduce
 - unique

@@ -12,6 +12,8 @@
   - [sort](#sort)
   - [unpack](#unpack)
 
+-----
+
 ## Informations about an object
 
 <a name='keys'></a>
