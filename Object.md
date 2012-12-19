@@ -79,13 +79,6 @@ The third argument is the direction (asc or desc)
     });
     Object::sort($articles, 'author.name', 'desc') // Returns articles sorted by author name, DESC
 
-<a name='toJSON'></a>
-### Object::toJSON(object)
-
-Converts an object to JSON
-
-    Object::toJSON($article) // Returns {"name":"Article","author":"Maxime",...}
-
 <a name='toArray'></a>
 ### Object::toArray(object)
 
