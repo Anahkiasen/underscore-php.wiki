@@ -29,6 +29,7 @@
 - **Act upon an array**
   - [at](#at)
 - **Alter an array**
+  - [append](#append)
   - [each](#each)
   - [filter](#filter)
   - [flatten](#flatten)
@@ -36,13 +37,13 @@
   - [implode](#implode)
   - [invoke](#invoke)
   - [merge](#merge)
+  - [prepend](#prepend)
   - [reject](#reject)
   - [remove](#remove)
   - [removeFirst](#removeFirst)
   - [removeLast](#removeLast)
   - [set](#set)
   - [sort](#sort)
-  - [toJSON](#toJSON)
 
 **Methods yet to implement**
 
@@ -257,12 +258,12 @@ Iterate over an array to execute a callback at each loop
 
 ## Alter an array
 
-<a name='set'></a>
-### Arrays::set(array, key, value)
+<a name='append'></a>
+### Arrays::append(array, value)
 
-Set an value in an array using dot notation
+Append a value to an array
 
-    Arrays::set(array(), 'foo.bar', 'bis') // Returns array('foo' => array('bar' => 'bis'))
+    Arrays::append(array(1, 2, 3), 4) // Returns array(1, 2, 3, 4)
 
 <a name='each'></a>
 ### Arrays::each(array, closure)
@@ -291,6 +292,16 @@ Flattens an array to dot notation
     $array = array('foo' => array('bar' => array('bis' => 'ter')))
     Arrays::flatten($array) // Returns array('foo.bar.bis' => 'ter')
 
+<a name='group'></a>
+### Arrays::group(array, grouper)
+
+Group an array by the results of a closure
+Instead of a closure a property name can be passed to group by it
+
+    Arrays::group(array(1, 2, 3, 4, 5), function($value) {
+      return $value % 2 == 0; // Returns array(array(1, 3, 5), array(2, 4))
+    })
+
 <a name='invoke'></a>
 ### Arrays::invoke(array, function)
 
@@ -304,6 +315,14 @@ Invoke a function on all of an array's values
 Implodes an array into a string
 
     Arrays::implode(array('foo', 'bar'), ', '); // Returns "foo, bar"
+
+<a name='merge'></a>
+### Arrays::merge(array*)
+
+Merge on or more arrays together
+
+    Arrays::merge(array(1, 2), array('foo' => 'bar')) // Returns array(1, 2, 'foo' => 'bar')
+    Arrays::from(array(1, 2))->merge(array('foo' => 'bar')) // Same thing
 
 <a name='reject'></a>
 ### Arrays::reject(array, closure)
@@ -336,30 +355,19 @@ Remove the last value from an array
 
     Arrays::removeLast(array(1, 2, 3)) // Will return [1, 2]
 
-<a name='merge'></a>
-### Arrays::merge(array*)
+<a name='prepend'></a>
+### Arrays::prepend(array, value)
 
-Merge on or more arrays together
+Prepend a value to an array
 
-    Arrays::merge(array(1, 2), array('foo' => 'bar')) // Returns array(1, 2, 'foo' => 'bar')
-    Arrays::from(array(1, 2))->merge(array('foo' => 'bar')) // Same thing
+    Arrays::prepend(array(1, 2, 3), 4) // Returns array(4, 1, 2, 3)
 
-<a name='toJSON'></a>
-### Arrays::toJSON(array)
+<a name='set'></a>
+### Arrays::set(array, key, value)
 
-Converts an array to JSON
+Set an value in an array using dot notation
 
-    Arrays::toJSON(array(1, 2, 3)) // Returns [1, 2, 3]
-
-<a name='group'></a>
-### Arrays::group(array, grouper)
-
-Group an array by the results of a closure
-Instead of a closure a property name can be passed to group by it
-
-    Arrays::group(array(1, 2, 3, 4, 5), function($value) {
-      return $value % 2 == 0; // Returns array(array(1, 3, 5), array(2, 4))
-    })
+    Arrays::set(array(), 'foo.bar', 'bis') // Returns array('foo' => array('bar' => 'bis'))
 
 <a name='sort'></a>
 ### Arrays::sort(array, [sorter], [direction])
