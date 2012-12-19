@@ -10,6 +10,12 @@ You can either call it directly on content like this `Parse::toJSON($array)` or 
 - **Parse to a format**
   - [toJSON](#toJSON)
   - [toCSV](#toCSV)
+- **Type switchers**
+  - [toArray](#toArray)
+  - [toBoolean](#toBoolean)
+  - [toInteger](#toInteger)
+  - [toObject](#toObject)
+  - [toString](#toString)
 
 -----
 
@@ -55,3 +61,49 @@ Converts data to CSV. You can specify which delimiter is to be used for the rows
     $array = array(array('name' => 'foo', 'content' => 'bar'), array('name' => 'bar', 'content' => 'foo'))
     Parse::toCSV($array, ';', true) // Returns "name";"content"\n"foo";"bar"\n"bar";"foo"
 
+-----
+
+## Type switchers
+
+<a name='toArray'></a>
+### Parse::toArray(data)
+
+Converts data to an array
+
+    Parse::toArray($article) // Returns array('title' => 'My article', 'content' => ...)
+    Parse::toArray(15) // Returns array(15)
+
+<a name='toBoolean'></a>
+### Parse::toBoolean(data)
+
+Converts data to a boolean
+
+    Parse::toBoolean(15) // Returns true
+    Parse::toBoolean('foo') // Returns true
+    Parse::toBoolean(array()) // Returns false
+    Parse::toBoolean('') // Returns false
+    Parse::toBoolean(0) // Returns false
+
+<a name='toInteger'></a>
+### Parse::toInteger(data)
+
+Converts data to a boolean
+
+    Parse::toInteger('15') // Returns 15
+    Parse::toInteger('foo') // Returns 0
+    Parse::toInteger(array()) // Returns 0
+    Parse::toInteger(array(1, 2, 3)) // Returns 3
+    Parse::toInteger('') // Returns 0
+
+<a name='toObject'></a>
+### Parse::toObject(data)
+
+Converts data to an object
+
+<a name='toString'></a>
+### Parse::toString(data)
+
+Converts data to a string
+
+    Parse::toString(15) // Returns '15'
+    Parse::toString(array(1, 2, 3)) // Returns "[1, 2, 3]"

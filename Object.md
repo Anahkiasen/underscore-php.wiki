@@ -10,8 +10,6 @@
   - [remove](#remove)
   - [set](#set)
   - [sort](#sort)
-  - [toArray](#toArray)
-  - [toJSON](#toJSON)
   - [unpack](#unpack)
 
 ## Informations about an object
@@ -78,13 +76,6 @@ The third argument is the direction (asc or desc)
       return $article->name; // Returns article sorted by name
     });
     Object::sort($articles, 'author.name', 'desc') // Returns articles sorted by author name, DESC
-
-<a name='toArray'></a>
-### Object::toArray(object)
-
-Converts an object to an array
-
-    Object::toArray($article) // Returns array('title' => 'My article', 'content' => ...)
 
 <a name='unpack'></a>
 ### Object::unpack(object)
