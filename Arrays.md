@@ -44,6 +44,7 @@
   - [removeLast](#removeLast)
   - [set](#set)
   - [sort](#sort)
+  - [sortKeys](#sortKeys)
 
 **Methods yet to implement**
 
@@ -380,3 +381,11 @@ The third argument is the direction (asc or desc)
       return $article->name; // Returns article sorted by name
     });
     Arrays::sort($articles, 'author.name', 'desc') // Returns articles sorted by author name, DESC
+
+<a name='sortKeys'></a>
+### Arrays::sortKeys(array, [direction])
+
+Sort an array by keys
+
+    Arrays::sortKeys(array('z' => 0, 'b' => 1, 'r' => 2)) // Returns array('b' => 1, 'r' => 2, 'z' => 0)
+    Arrays::sortKeys(array('z' => 0, 'b' => 1, 'r' => 2), 'desc') // Returns array('z' => 0, 'r' => 2, 'b' => 1)
