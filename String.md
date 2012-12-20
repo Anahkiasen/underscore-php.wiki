@@ -6,9 +6,9 @@
   - [accord](#accord)
   - [random](#random)
 - **Informations about a string**
-  - [startsWith](#startsWith)
   - [endsWith](#endsWith)
   - [length](#length)
+  - [startsWith](#startsWith)
 - **Fetch from a string**
   - [find](#find)
   - [slice](#slice)
@@ -50,13 +50,6 @@ Generates a random string
 
 ## Informations about a string
 
-<a name='startsWith'></a>
-### String::startsWith(string, with)
-
-Check if a string starts with another string
-
-    String::startsWith('foobar', 'foo') // Returns true
-
 <a name='endsWith'></a>
 ### String::endsWith(string, with)
 
@@ -70,6 +63,13 @@ Check if a string ends with another string
 Returns the length of a string
 
     String::length('foobar') // Returns 6
+
+<a name='startsWith'></a>
+### String::startsWith(string, with)
+
+Check if a string starts with another string
+
+    String::startsWith('foobar', 'foo') // Returns true
 
 -----
 
@@ -114,6 +114,28 @@ Slice a string up to a particular point
 
 ## Alter a string
 
+<a name='limit'></a>
+### String::limit(string, limit, [end])
+
+Limits a string to X characters and append something
+
+    String::limit('This is somehow long', 10, '...') // Returns 'This is so...'
+
+<a name='lower'></a>
+### String::lower(string)
+
+Converts a string to lowercase
+
+    String::lower('UNDerScoRe') // Returns 'underscore'
+    String::lower('ΆΧΙΣΤΗ') // Returns 'άχιστη'
+
+<a name='plural'></a>
+### String::plural(string)
+
+Converts a string to plural
+
+    String::plural('child') // Returns 'children'
+
 <a name='remove'></a>
 ### String::remove(string, remove)
 
@@ -129,13 +151,6 @@ Repeat a string X times
 
     String::repeat('foo', 2) // Returns 'foofoo'
 
-<a name='plural'></a>
-### String::plural(string)
-
-Converts a string to plural
-
-    String::plural('child') // Returns 'children'
-
 <a name='singular'></a>
 ### String::singular(string)
 
@@ -143,36 +158,21 @@ Converts a string to singular
 
     String::singular('dogs') // Returns 'dog'
 
-<a name='limit'></a>
-### String::limit(string, limit, [end])
+<a name='title'></a>
+### String::title(string)
 
-Limits a string to X characters and append something
+Converts a string to title case
 
-    String::limit('This is somehow long', 10, '...') // Returns 'This is so...'
-
-<a name='words'></a>
-### String::words(string, limit, [end])
-
-Limits a string to X words and append something
-
-    String::words('This is somehow long', 3, '...') // Returns 'This is somehow...'
+    String::title('my little boat') // Returns 'My Little Boat'
 
 <a name='toggle'></a>
-### String::toggle(string, first, second, [loose])
+### String::toggle(string, first, second, [loose = false])
 
 Toggles a string between two states. Contains a $loose flag on the last argument
 to allow the switching of a string that matches neither states
 
     String::toggle('foo', 'foo', 'bar') // Returns 'bar'
-    String::toggle('bis', 'foo', 'bar') // Returns 'foo'
-
-<a name='lower'></a>
-### String::lower(string)
-
-Converts a string to lowercase
-
-    String::lower('UNDerScoRe') // Returns 'underscore'
-    String::lower('ΆΧΙΣΤΗ') // Returns 'άχιστη'
+    String::toggle('bis', 'foo', 'bar', true) // Returns 'foo'
 
 <a name='upper'></a>
 ### String::upper(string)
@@ -182,10 +182,10 @@ Converts a string to uppercase
     String::upper('underscore') // Returns 'UNDERSCORE'
     String::upper('άχιστη') // Returns 'ΆΧΙΣΤΗ'
 
-<a name='title'></a>
-### String::title(string)
+<a name='words'></a>
+### String::words(string, limit, [end])
 
-Converts a string to title case
+Limits a string to X words and append something
 
-    String::upper('my little boat') // Returns 'My Little Boat'
+    String::words('This is somehow long', 3, '...') // Returns 'This is somehow...'
 
