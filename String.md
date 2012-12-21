@@ -117,7 +117,6 @@ Slice a string up to a particular point
 
 <a name='explode'></a>
 ### String::explode(string, with, [limit])
-#### Alias : split
 
 Explodes a string by $with
 
