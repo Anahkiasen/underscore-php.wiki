@@ -139,6 +139,7 @@ Get the first value from an array. You can also specify a number of elements to 
 
 <a name='last'></a>
 ### Arrays::last(array)
+#### alias : getLast
 
 Get the last value from an array
 
@@ -371,6 +372,7 @@ Set an value in an array using dot notation
 
 <a name='sort'></a>
 ### Arrays::sort(array, [sorter], [direction])
+#### alias : sortBy
 
 Sort an array
 The second argument can be a closure returning what to sort by, or a property name

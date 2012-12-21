@@ -15,6 +15,7 @@
   - [sliceFrom](#sliceFrom)
   - [sliceTo](#sliceTo)
 - **Alter a string**
+  - [explode](#explode)
   - [limit](#limit)
   - [lower](#lower)
   - [plural](#plural)
@@ -113,6 +114,14 @@ Slice a string up to a particular point
 -----
 
 ## Alter a string
+
+<a name='explode'></a>
+### String::explode(string, with, [limit])
+#### Alias : split
+
+Explodes a string by $with
+
+    String::explode("Joey doesn't share food", ' ') // Returns array('Joey', "doesn't", 'share', 'food')
 
 <a name='limit'></a>
 ### String::limit(string, limit, [end])
