@@ -5,9 +5,10 @@ Underscore.php gives you access to the following classes :
 - [Object][]
 - [Parse][]
 - [String][]
+- [Functions][]
 
 [Arrays]: wiki/Arrays
 [Number]: wiki/Number
 [Object]: wiki/Object
 [Parse]: wiki/Parse
-[String]: wiki/String
+[Functions]: wiki/Functions
