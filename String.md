@@ -34,11 +34,11 @@
 <a name='accord'></a>
 ### String::accord(integer, many, one, [zero])
 
-Creates a string from a number
+Creates a string from a number. You can provide a `%d` placeholder to insert the actual count into the final string.
 
-    String(15, 'articles', 'article', 'no articles') // Returns '15 articles'
-    String(1, 'articles', 'article', 'no articles') // Returns '1 article'
-    String(0, 'articles', 'article', 'no articles') // Returns 'no articles'
+    String(15, '%d articles', '%d article', 'no articles') // Returns '15 articles'
+    String(1, '%d articles', '%d article', 'no articles') // Returns '1 article'
+    String(0, 'many articles', 'one article', 'no articles') // Returns 'no articles'
 
 <a name='random'></a>
 ### String::random(length)
