@@ -42,6 +42,7 @@
   - [remove](#remove)
   - [removeFirst](#removeFirst)
   - [removeLast](#removeLast)
+  - [replaceValue](#replaceValue)
   - [set](#set)
   - [sort](#sort)
   - [sortKeys](#sortKeys)
@@ -50,7 +51,6 @@
 
 - exclude
 - intersection
-- reduce
 - unique
 
 ----------
@@ -355,6 +355,13 @@ Remove the first value from an array
 Remove the last value from an array
 
     Arrays::removeLast(array(1, 2, 3)) // Will return [1, 2]
+
+<a name='replaceValue'></a>
+### Arrays::replaceValue(array, replace, with)
+
+Replace in the array values
+
+    Arrays::replaceValue(array('foo', 'foo', 'bar'), 'foo', 'bar') // Will return ['foo, 'foo', 'foo']
 
 <a name='prepend'></a>
 ### Arrays::prepend(array, value)
