@@ -87,10 +87,10 @@ Converts data to a boolean
 <a name='toInteger'></a>
 ### Parse::toInteger(data)
 
-Converts data to a boolean
+Converts data to a boolean. Arrays will return their size. String will return their length, excepted if the string contains a number.
 
     Parse::toInteger('15') // Returns 15
-    Parse::toInteger('foo') // Returns 0
+    Parse::toInteger('foo') // Returns 3
     Parse::toInteger(array()) // Returns 0
     Parse::toInteger(array(1, 2, 3)) // Returns 3
     Parse::toInteger('') // Returns 0
@@ -103,7 +103,7 @@ Converts data to an object
 <a name='toString'></a>
 ### Parse::toString(data)
 
-Converts data to a string
+Converts data to a string. Arrays and objects will be converted to JSON.
 
     Parse::toString(15) // Returns '15'
     Parse::toString(array(1, 2, 3)) // Returns "[1, 2, 3]"
