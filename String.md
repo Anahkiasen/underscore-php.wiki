@@ -26,6 +26,10 @@
   - [toggle](#toggle)
   - [upper](#upper)
   - [words](#words)
+- **Case switchers**
+  - [toPascalCase](#toPascalCase)
+  - [toSnakeCase](#toSnakeCase)
+  - [toCamelCase](#toCamelCase)
 
 -----
 
@@ -196,4 +200,32 @@ Converts a string to uppercase
 Limits a string to X words and append something
 
     String::words('This is somehow long', 3, '...') // Returns 'This is somehow...'
+
+-----
+
+## Case switchers
+
+<a name='toPascalCase'></a>
+### String::toPascalCase(string, [limit])
+
+Converts a string to PascalCase, or only the first $limit parts
+
+    String::toPascalCase('my_super_class') // Returns 'MySuperClass'
+    String::toPascalCase('my_super_class', 2) // Returns 'MySuper_class'
+
+<a name='toSnakeCase'></a>
+### String::toSnakeCase(string, [limit])
+
+Converts a string to snake_case, or only the first $limit parts
+
+    String::toSnakeCase('MySuperClass') // Returns 'my_super_class'
+    String::toSnakeCase('MySuperClass', 2) // Returns 'my_superClass'
+
+<a name='toCamelCase'></a>
+### String::toCamelCase(string, [limit])
+
+Converts a string to CamelCase, or only the first $limit parts
+
+    String::toCamelCase('my_super_class') // Returns 'mySuperClass'
+    String::toCamelCase('my_super_class', 2) // Returns 'mySuper_class'
 
