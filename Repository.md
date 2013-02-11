@@ -26,6 +26,12 @@ You can also check if a repository's subject is empty by doing `$repository->isE
 
 Finally to get the subject of a repository, do `$repository->obtain()`.
 
+Repositories will also use Underscore's `Parse::toString` method when the `__toString()` method is being called on them. Meaning the following :
+
+```php
+echo Arrays::from(['foo' => 'bar']) // Prints out {"foo":"bar"}
+```
+
 ## Type conversions
 
 Although you can create a repository from any type class, you're not limited to the methods of that class. Underscore will automatically check the type of the subject and call the right class, so if per example you do `Arrays::from()->size()` and thus have an integer as subject, you can then call the `Number` methods on it.

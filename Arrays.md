@@ -287,12 +287,13 @@ If no closure specified, simply cleans the array (see: Arrays::[clean](#clean))
     });
 
 <a name='flatten'></a>
-### Arrays::flatten(array)
+### Arrays::flatten(array, [separator = .])
 
-Flattens an array to dot notation
+Flattens an array to dot notation or with $separator
 
     $array = array('foo' => array('bar' => array('bis' => 'ter')))
     Arrays::flatten($array) // Returns array('foo.bar.bis' => 'ter')
+    Arrays::flatten($array, '/') // Returns array('foo/bar/bis' => 'ter')
 
 <a name='group'></a>
 ### Arrays::group(array, grouper)
