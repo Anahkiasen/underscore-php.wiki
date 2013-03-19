@@ -9,16 +9,21 @@
   - [endsWith](#endsWith)
   - [length](#length)
   - [startsWith](#startsWith)
+  - [isIp](#isIp)
+  - [isEmail](#isEmail)
+  - [isUrl](#isUrl)
 - **Fetch from a string**
   - [find](#find)
   - [slice](#slice)
   - [sliceFrom](#sliceFrom)
   - [sliceTo](#sliceTo)
 - **Alter a string**
+  - [append](#append)
   - [explode](#explode)
   - [limit](#limit)
   - [lower](#lower)
   - [plural](#plural)
+  - [prepend](#prepend)
   - [remove](#remove)
   - [repeat](#repeat)
   - [singular](#singular)
@@ -76,6 +81,27 @@ Check if a string starts with another string
 
     String::startsWith('foobar', 'foo') // Returns true
 
+<a name='isIp'></a>
+### String::isIp(string)
+
+Check if a string is an IP
+
+    String::isIp('192.168.1.1') // Returns true
+
+<a name='isEmail'></a>
+### String::isEmail(string)
+
+Check if a string is an email
+
+    String::isEmail('foo@bar.com') // Returns true
+
+<a name='isUrl'></a>
+### String::isUrl(string)
+
+Check if a string is an URL
+
+    String::isUrl('http://www.foo.com/') // Returns true
+
 -----
 
 ## Fetch from a string
@@ -119,6 +145,13 @@ Slice a string up to a particular point
 
 ## Alter a string
 
+<a name='append'></a>
+### String::append(string, with)
+
+Append a string to another string
+
+    String::append('foo', 'bar') // Returns 'foobar'
+
 <a name='explode'></a>
 ### String::explode(string, with, [limit])
 
@@ -147,6 +180,13 @@ Converts a string to lowercase
 Converts a string to plural
 
     String::plural('child') // Returns 'children'
+
+<a name='prepend'></a>
+### String::prepend(string, with)
+
+Prepend a string with another string
+
+    String::prepend('foo', 'bar') // Returns 'barfoo'
 
 <a name='remove'></a>
 ### String::remove(string, remove)
