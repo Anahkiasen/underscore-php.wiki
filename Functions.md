@@ -71,11 +71,11 @@ Allow a function to be called only $times times
 Allow a function to be called only every $seconds seconds
 
     $number = 0;
-    $increment = Functions::only(function(&$number) {
+    $increment = Functions::throttle(function(&$number) {
       $number++;
     }, 1);
 
     $increment(); // $number = 1
     $increment(); // $number = 1
-    sleep(1)
+    sleep(2)
     $increment(); // $number = 2
