@@ -17,7 +17,7 @@
 Allow a function to be called only after $times times
 
     $number = 0;
-    $increment = Functions::after(function(&$number) {
+    $increment = Functions::after(function() use(&$number) {
       $number++;
     }, 2);
 
@@ -44,7 +44,7 @@ Cache the result of a function so that it's only computed once (different argume
 Allow a function to be called only once
 
     $number = 0;
-    $increment = Functions::once(function(&$number) {
+    $increment = Functions::once(function() use(&$number) {
       $number++;
     });
 
@@ -57,7 +57,7 @@ Allow a function to be called only once
 Allow a function to be called only $times times
 
     $number = 0;
-    $increment = Functions::only(function(&$number) {
+    $increment = Functions::only(function() use(&$number) {
       $number++;
     }, 2);
 
@@ -71,7 +71,7 @@ Allow a function to be called only $times times
 Allow a function to be called only every $seconds seconds
 
     $number = 0;
-    $increment = Functions::throttle(function(&$number) {
+    $increment = Functions::throttle(function() use(&$number) {
       $number++;
     }, 1);
 
