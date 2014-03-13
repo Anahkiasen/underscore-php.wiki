@@ -77,5 +77,5 @@ Allow a function to be called only every $seconds seconds
 
     $increment(); // $number = 1
     $increment(); // $number = 1
-    sleep(2)
+    sleep(2);
     $increment(); // $number = 2
