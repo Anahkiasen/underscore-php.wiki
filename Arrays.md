@@ -139,12 +139,13 @@ Get the first value from an array. You can also specify a number of elements to 
     Arrays::first(array(1, 2, 3), 2) // Returns array(1, 2)
 
 <a name='last'></a>
-### Arrays::last(array)
+### Arrays::last(array, [take])
 #### alias : getLast
 
-Get the last value from an array
+Get the last value from an array. You can also specify a number of elements to return
 
     Arrays::last(array(1, 2, 3)) // Returns 3
+    Arrays::last(array(1, 2, 3), 2) // Returns array(2, 3)
 
 <a name='initial'></a>
 ### Arrays::initial(array, [ignore])
