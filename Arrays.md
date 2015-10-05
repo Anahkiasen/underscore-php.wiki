@@ -333,7 +333,7 @@ Merge on or more arrays together
 
 Find all values in an array that are rejected by a truth test
 
-    Arrays::filter(array(1, 2, 3), function($value) {
+    Arrays::reject(array(1, 2, 3), function($value) {
         return $value % 2 != 0; // Returns array(2)
     });
 
